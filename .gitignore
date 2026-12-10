@@ -1,0 +1,8 @@
+# Logs e arquivos tratados (grandes demais para o GitHub)
+dados/*
+!dados/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
