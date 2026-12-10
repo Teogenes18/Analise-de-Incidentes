@@ -19,7 +19,7 @@ A chave que utilizei para gerar o log foi a minha matrícula.
 ## Etapas
 
 - [x] Estrutura do projeto
-- [ ] Extração e exploração dos logs
+- [x] Extração e exploração dos logs
 - [ ] Transformação (limpeza e validação)
 - [ ] Carga em arquivos Parquet
 - [ ] Análises de tráfego, erros, latência e receita
@@ -40,3 +40,17 @@ pip install -r requirements.txt
 
 No LogLab, gere os logs no formato **JSON Lines** com compressão **Gzip** e
 salve o arquivo na pasta `dados/`. Os logs não são enviados ao GitHub.
+
+## Como executar
+
+Exploração inicial do log:
+
+```bash
+python src/exploracao.py
+```
+
+Se houver mais de um log em `dados/`, informe qual usar:
+
+```bash
+python src/exploracao.py dados/nome_do_arquivo.jsonl.gz
+```
