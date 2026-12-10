@@ -20,7 +20,7 @@ A chave que utilizei para gerar o log foi a minha matrícula.
 
 - [x] Estrutura do projeto
 - [x] Extração e exploração dos logs
-- [ ] Transformação (limpeza e validação)
+- [x] Transformação (limpeza e validação)
 - [ ] Carga em arquivos Parquet
 - [ ] Análises de tráfego, erros, latência e receita
 - [ ] Análises de segurança e transações
@@ -54,3 +54,23 @@ Se houver mais de um log em `dados/`, informe qual usar:
 ```bash
 python src/exploracao.py dados/nome_do_arquivo.jsonl.gz
 ```
+
+Transformação, com o relatório de qualidade dos dados:
+
+```bash
+python src/transformacao.py
+```
+
+## Regras de transformação
+
+São removidos os registros com campo obrigatório ausente ou ilegível, nível
+desconhecido, status HTTP inválido, duração ou valor negativo, valor de pedido
+fora de uma compra, compra sem `order_id` e registros repetidos.
+
+| Coluna criada | Significado |
+|---|---|
+| `janela` | Intervalo de 5 minutos do evento |
+| `rota_base` | Rota sem os parâmetros da URL |
+| `erro_servidor` | Status 500 ou maior |
+| `erro_cliente` | Status de 400 a 499 |
+| `mede_latencia` | Falso para `checkout_received` e `checkout_started`, que têm duração 0 |
