@@ -22,7 +22,7 @@ A chave que utilizei para gerar o log foi a minha matrícula.
 - [x] Extração e exploração dos logs
 - [x] Transformação (limpeza e validação)
 - [x] Carga em arquivos Parquet
-- [ ] Análises de tráfego, erros, latência e receita
+- [x] Análises de tráfego, erros, latência e receita
 - [ ] Análises de segurança e transações
 - [ ] Painel interativo
 - [ ] Teste com 2 milhões de registros e relatório de incidentes
@@ -67,6 +67,12 @@ Carga, que trata o log e grava o resultado em `dados/eventos.parquet`:
 python src/carga.py
 ```
 
+Análises de tráfego, erros, latência e receita (depois da carga):
+
+```bash
+python src/analises.py
+```
+
 ## Regras de transformação
 
 São removidos os registros com campo obrigatório ausente ou ilegível, nível
@@ -80,3 +86,12 @@ fora de uma compra, compra sem `order_id` e registros repetidos.
 | `erro_servidor` | Status 500 ou maior |
 | `erro_cliente` | Status de 400 a 499 |
 | `mede_latencia` | Falso para `checkout_received` e `checkout_started`, que têm duração 0 |
+
+## Critérios das análises
+
+| Indicador | Critério |
+|---|---|
+| Pico ou queda de tráfego | Eventos por minuto 30% acima ou abaixo da mediana |
+| Degradação | p95 da janela acima do dobro do p95 normal do serviço (mediana das janelas) |
+| Receita | Soma de `order_value` das compras concluídas, um registro por `order_id` |
+| Receita perdida (estimativa) | Pedidos com falha no pagamento × ticket médio |
