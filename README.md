@@ -24,7 +24,7 @@ A chave que utilizei para gerar o log foi a minha matrícula.
 - [x] Carga em arquivos Parquet
 - [x] Análises de tráfego, erros, latência e receita
 - [x] Análises de segurança e transações
-- [ ] Painel interativo
+- [x] Painel interativo
 - [ ] Teste com 2 milhões de registros e relatório de incidentes
 
 ## Tecnologias
@@ -78,6 +78,14 @@ Análises de segurança e transações:
 ```bash
 python src/seguranca.py
 ```
+
+Painel interativo (depois da carga):
+
+```bash
+streamlit run src/painel.py
+```
+
+O painel abre em `http://localhost:8501` e usa o último log carregado.
 
 ## Regras de transformação
 

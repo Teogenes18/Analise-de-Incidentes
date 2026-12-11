@@ -35,6 +35,10 @@ def trafego_por_janela(eventos):
     return serie
 
 
+def taxa_de_erro_por_servico_e_janela(eventos):
+    return eventos.groupby(["janela", "service"])["erro_servidor"].mean().unstack()
+
+
 def calcular_percentis(eventos, agrupamento):
     medidos = eventos[eventos["mede_latencia"]]
     tabela = medidos.groupby(agrupamento)["duration_ms"].quantile(PERCENTIS).unstack()
