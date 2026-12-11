@@ -21,7 +21,7 @@ A chave que utilizei para gerar o log foi a minha matrícula.
 - [x] Estrutura do projeto
 - [x] Extração e exploração dos logs
 - [x] Transformação (limpeza e validação)
-- [ ] Carga em arquivos Parquet
+- [x] Carga em arquivos Parquet
 - [ ] Análises de tráfego, erros, latência e receita
 - [ ] Análises de segurança e transações
 - [ ] Painel interativo
@@ -59,6 +59,12 @@ Transformação, com o relatório de qualidade dos dados:
 
 ```bash
 python src/transformacao.py
+```
+
+Carga, que trata o log e grava o resultado em `dados/eventos.parquet`:
+
+```bash
+python src/carga.py
 ```
 
 ## Regras de transformação
