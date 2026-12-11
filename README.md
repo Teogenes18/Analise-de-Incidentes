@@ -23,7 +23,7 @@ A chave que utilizei para gerar o log foi a minha matrícula.
 - [x] Transformação (limpeza e validação)
 - [x] Carga em arquivos Parquet
 - [x] Análises de tráfego, erros, latência e receita
-- [ ] Análises de segurança e transações
+- [x] Análises de segurança e transações
 - [ ] Painel interativo
 - [ ] Teste com 2 milhões de registros e relatório de incidentes
 
@@ -73,6 +73,12 @@ Análises de tráfego, erros, latência e receita (depois da carga):
 python src/analises.py
 ```
 
+Análises de segurança e transações:
+
+```bash
+python src/seguranca.py
+```
+
 ## Regras de transformação
 
 São removidos os registros com campo obrigatório ausente ou ilegível, nível
@@ -95,3 +101,6 @@ fora de uma compra, compra sem `order_id` e registros repetidos.
 | Degradação | p95 da janela acima do dobro do p95 normal do serviço (mediana das janelas) |
 | Receita | Soma de `order_value` das compras concluídas, um registro por `order_id` |
 | Receita perdida (estimativa) | Pedidos com falha no pagamento × ticket médio |
+| Atacante | IP que aparece em eventos do `waf-edge` |
+| Tipo de ataque | `sqlmap` no user agent: SQL injection; rota com `..`: path traversal; `/auth/login`: força bruta |
+| Desfecho do pedido | Concluído, falha no pagamento ou recusado por falta de estoque, a partir dos eventos de cada `order_id` |
