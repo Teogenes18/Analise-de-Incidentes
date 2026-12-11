@@ -4,6 +4,7 @@ from carga import ler_eventos
 from transformacao import JANELA
 
 DURACAO_JANELA = pd.Timedelta(JANELA)
+JANELAS_DO_ESPERADO = 13
 LIMITE_PICO = 1.3
 LIMITE_QUEDA = 0.7
 FATOR_DEGRADACAO = 2
@@ -28,10 +29,13 @@ def trafego_por_janela(eventos):
     minutos = (fim - inicio).dt.total_seconds() / 60
     serie["eventos_por_minuto"] = serie["eventos"] / minutos.clip(lower=1 / 60)
 
-    normal = serie["eventos_por_minuto"].median()
+    serie["esperado_por_minuto"] = serie["eventos_por_minuto"].rolling(
+        JANELAS_DO_ESPERADO, center=True, min_periods=1
+    ).median()
     serie["variacao"] = "normal"
-    serie.loc[serie["eventos_por_minuto"] > normal * LIMITE_PICO, "variacao"] = "pico"
-    serie.loc[serie["eventos_por_minuto"] < normal * LIMITE_QUEDA, "variacao"] = "queda"
+    esperado = serie["esperado_por_minuto"]
+    serie.loc[serie["eventos_por_minuto"] > esperado * LIMITE_PICO, "variacao"] = "pico"
+    serie.loc[serie["eventos_por_minuto"] < esperado * LIMITE_QUEDA, "variacao"] = "queda"
     return serie
 
 

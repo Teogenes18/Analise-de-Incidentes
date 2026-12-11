@@ -65,7 +65,6 @@ def mapa_de_erros(taxas):
 
 
 def trafego(serie):
-    normal = serie["eventos_por_minuto"].median()
     quedas = serie[serie["variacao"] == "queda"]
     picos = serie[serie["variacao"] == "pico"]
     figura = go.Figure()
@@ -74,6 +73,10 @@ def trafego(serie):
         mode="lines", line=dict(color=AZUL, width=2),
         hovertemplate="%{x|%d/%m %H:%M} UTC<br>%{y:.0f} eventos/min<extra></extra>",
     ))
+    figura.add_trace(go.Scatter(
+        x=serie.index, y=serie["esperado_por_minuto"], name="Esperado (mediana de ~1 hora)",
+        mode="lines", line=dict(color=CINZA, width=2, dash="dash"), hoverinfo="skip",
+    ))
     for tabela, nome, cor in [(quedas, "Queda de tráfego", LARANJA), (picos, "Pico de tráfego", AQUA)]:
         if len(tabela):
             figura.add_trace(go.Scatter(
@@ -81,11 +84,6 @@ def trafego(serie):
                 marker=dict(color=cor, size=10, line=dict(color=SUPERFICIE, width=2)),
                 hovertemplate=f"{nome}<br>%{{x|%d/%m %H:%M}} UTC<br>%{{y:.0f}} eventos/min<extra></extra>",
             ))
-    figura.add_hline(
-        y=normal, line=dict(color=CINZA, dash="dash", width=1),
-        annotation_text=f"normal: {normal:.0f}/min", annotation_position="bottom right",
-        annotation_font_color=TEXTO_SECUNDARIO,
-    )
     figura.update_yaxes(title_text="eventos por minuto", rangemode="tozero")
     return aplicar_estilo(figura, 300)
 

@@ -84,8 +84,9 @@ def mostrar_trafego_e_erros(dados):
     quedas = (dados.trafego["variacao"] == "queda").sum()
     picos = (dados.trafego["variacao"] == "pico").sum()
     st.caption(
-        f"{quedas} janela(s) com queda e {picos} com pico de tráfego (30% fora da mediana). "
-        "A última janela pode estar incompleta; o cálculo já considera isso."
+        f"{quedas} janela(s) com queda e {picos} com pico de tráfego (30% fora do esperado, "
+        "que é a mediana de cerca de 1 hora ao redor). A última janela pode estar incompleta; "
+        "o cálculo já considera isso."
     )
 
     st.subheader("Resumo por serviço")
