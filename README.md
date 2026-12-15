@@ -115,28 +115,31 @@ salve o arquivo na pasta `dados/`. Os logs não são enviados ao GitHub.
 
 ## Como executar
 
-Exploração inicial do log:
+> **Atenção:** `exploracao.py`, `transformacao.py` e `carga.py` leem o log
+> bruto. Se houver mais de um log em `dados/`, é obrigatório informar o caminho
+> do arquivo que será usado, senão o script para com o erro "Há mais de um log
+> em `dados/`". Os demais scripts leem `dados/eventos.parquet` e não precisam do
+> caminho. Para trocar de log, rode a carga de novo com o outro arquivo, pois
+> ela sobrescreve o Parquet.
 
-```bash
-python src/exploracao.py
-```
-
-Se houver mais de um log em `dados/`, informe qual usar:
+Exploração inicial do log (informe o caminho do log):
 
 ```bash
 python src/exploracao.py dados/nome_do_arquivo.jsonl.gz
 ```
 
+Com um único log em `dados/`, o caminho pode ser omitido.
+
 Transformação, com o relatório de qualidade dos dados:
 
 ```bash
-python src/transformacao.py
+python src/transformacao.py dados/nome_do_arquivo.jsonl.gz
 ```
 
 Carga, que trata o log e grava o resultado em `dados/eventos.parquet`:
 
 ```bash
-python src/carga.py
+python src/carga.py dados/nome_do_arquivo.jsonl.gz
 ```
 
 Análises de tráfego, erros, latência e receita (depois da carga):
