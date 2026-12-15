@@ -2,19 +2,30 @@ import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-SUPERFICIE = "#ffffff"
-TEXTO = "#191919"
-TEXTO_SECUNDARIO = "#666666"
-GRADE = "#e7e7e7"
-NEUTRO = "#efefef"
+TEMA_CLARO = dict(
+    SUPERFICIE="#ffffff", TEXTO="#191919", TEXTO_SECUNDARIO="#666666",
+    GRADE="#e7e7e7", NEUTRO="#efefef", CINZA="#c2c2c2",
+    RAMPA_AZUL=["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"],
+)
+TEMA_ESCURO = dict(
+    SUPERFICIE="#0e1117", TEXTO="#fafafa", TEXTO_SECUNDARIO="#b4b8c0",
+    GRADE="#2a2e37", NEUTRO="#262a33", CINZA="#6b7280",
+    RAMPA_AZUL=["#1b3a5f", "#1f5a9c", "#338ced", "#84b9f3", "#cce3fd"],
+)
+
+SUPERFICIE = TEMA_CLARO["SUPERFICIE"]
+TEXTO = TEMA_CLARO["TEXTO"]
+TEXTO_SECUNDARIO = TEMA_CLARO["TEXTO_SECUNDARIO"]
+GRADE = TEMA_CLARO["GRADE"]
+NEUTRO = TEMA_CLARO["NEUTRO"]
 
 AZUL = "#257de0"
 LARANJA = "#f47230"
 AQUA = "#00b894"
 CRITICO = "#dc3c3d"
 SERIO = "#f18a59"
-CINZA = "#c2c2c2"
-RAMPA_AZUL = ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"]
+CINZA = TEMA_CLARO["CINZA"]
+RAMPA_AZUL = TEMA_CLARO["RAMPA_AZUL"]
 
 CORES_DAS_CATEGORIAS = {
     "Pagamento": AZUL, "Banco do catálogo": LARANJA, "Segurança": AQUA,
@@ -23,6 +34,10 @@ CORES_DOS_ATAQUES = {
     "SQL injection": AZUL, "Path traversal": LARANJA,
     "Força bruta no login": AQUA, "Password spraying": AQUA,
 }
+
+
+def definir_tema(escuro):
+    globals().update(TEMA_ESCURO if escuro else TEMA_CLARO)
 
 
 def aplicar_estilo(figura, altura):

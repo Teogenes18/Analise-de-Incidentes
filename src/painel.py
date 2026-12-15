@@ -207,6 +207,7 @@ def main():
     if not ARQUIVO_TRATADO.is_file():
         st.error("Dados tratados não encontrados. Rode: python src/carga.py")
         st.stop()
+    graficos.definir_tema(st.context.theme.type == "dark")
     dados = preparar(ARQUIVO_TRATADO.stat().st_mtime)
 
     st.title("Análise de Incidentes")

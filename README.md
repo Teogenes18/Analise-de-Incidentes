@@ -162,6 +162,10 @@ streamlit run src/painel.py
 
 O painel abre em `http://localhost:8501` e usa o último log carregado.
 
+Para o modo escuro, abra o menu de três pontos no canto superior direito, vá em
+**Settings** e escolha **Dark** em *Theme* (ou *Use system setting* para seguir
+o tema do sistema). Os gráficos acompanham o tema escolhido.
+
 ## Regras de transformação
 
 São removidos os registros com campo obrigatório ausente ou ilegível, nível
